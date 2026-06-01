@@ -116,15 +116,11 @@ public class Game : MonoBehaviour
         }
     }
 
-    // ------------------- Вспомогательные методы -------------------
-
     private bool IsShipSunk(int[,] board, int row, int col)
     {
-        // ищем все клетки корабля (2 = попадание, 1 = ещё живой)
         List<(int, int)> shipCells = new List<(int, int)>();
         shipCells.Add((row, col));
 
-        // проверяем по горизонтали и вертикали
         int[,] dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
         for (int d = 0; d < 4; d++)
         {
@@ -136,7 +132,6 @@ public class Game : MonoBehaviour
             }
         }
 
-        // если остались клетки со значением 1 — корабль ещё жив
         foreach (var (r, c) in shipCells)
         {
             if (board[r, c] == 1) return false;
@@ -161,7 +156,6 @@ public class Game : MonoBehaviour
 
             if (board[r, c] == 2)
             {
-                // красим все клетки вокруг
                 for (int dr = -1; dr <= 1; dr++)
                 {
                     for (int dc = -1; dc <= 1; dc++)
@@ -176,7 +170,6 @@ public class Game : MonoBehaviour
                     }
                 }
 
-                // продолжаем по линии корабля
                 for (int d = 0; d < 4; d++)
                 {
                     int nr = r + dirs[d, 0], nc = c + dirs[d, 1];
